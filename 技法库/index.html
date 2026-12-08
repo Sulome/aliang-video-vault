@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技法库 · 让静态风格图动起来</title>
+<style>
+  :root{
+    --bg:#0d0d11; --bg2:#141419; --bg3:#1b1b22; --bg4:#232330;
+    --ink:#f2f2f5; --ink2:#a8a8b4; --ink3:#6e6e7c;
+    --line:#26262f; --line2:#33333f;
+    --accent:#ffc83d; --accent2:#1f6feb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+    font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
+  button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+  input{font:inherit}
+
+  /* ── 顶栏 ── */
+  .top{display:flex;align-items:center;gap:16px;padding:12px 20px;
+    background:var(--bg2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .ttl{font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .ttl small{display:block;font-size:11px;color:var(--ink3);font-weight:400;margin-top:1px}
+  .find{flex:1;min-width:160px;max-width:320px;position:relative;display:flex;align-items:center}
+  .find svg{position:absolute;left:10px;width:14px;height:14px;color:var(--ink3);pointer-events:none}
+  #q{width:100%;padding:8px 12px 8px 31px;border:1px solid var(--line2);border-radius:7px;
+    background:var(--bg3);color:var(--ink);outline:none;font-size:13px}
+  #q:focus{border-color:var(--accent)}
+  #q::placeholder{color:#5a5a68}
+  .btn{padding:7px 13px;border:1px solid var(--line2);border-radius:7px;font-size:12.5px;
+    color:var(--ink2);white-space:nowrap}
+  .btn:hover{color:var(--ink);border-color:var(--ink3)}
+  .btn.gold{border-color:var(--accent);color:var(--accent);font-weight:600}
+  .btn.gold:hover{background:var(--accent);color:#151515}
+  .cnt{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;margin-left:auto}
+
+  /* ── 主体：左分类 / 中舞台 / 右列表 ── */
+  .wrap{display:flex;height:calc(100vh - 62px);overflow:hidden}
+  .rail{width:172px;flex:0 0 172px;background:var(--bg2);border-right:1px solid var(--line);
+    padding:14px 0;overflow-y:auto}
+  .rail h4{font-size:10.5px;color:var(--ink3);letter-spacing:.08em;padding:0 16px 8px;text-transform:uppercase}
+  .cat{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:13px;color:var(--ink2);
+    cursor:pointer;border-left:2px solid transparent}
+  .cat:hover{background:var(--bg3);color:var(--ink)}
+  .cat.on{background:var(--bg3);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+  .cat .n{margin-left:auto;font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .cat.on .n{color:var(--accent)}
+
+  .mid{flex:1;min-width:0;overflow-y:auto;padding:18px 20px 60px}
+  .stagebox{background:#000;border-radius:10px;overflow:hidden;position:relative;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);border:1px solid var(--line2)}
+  #cv{display:block;width:100%;height:auto;background:#000}
+
+  .bar2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .play{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);
+    display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .play:hover{border-color:var(--accent);color:var(--accent)}
+  .play svg{width:14px;height:14px}
+  .tt{font-size:12px;color:var(--ink3)}
+  .tt b{color:var(--ink2);font-weight:600}
+  .grow{flex:1}
+
+  .sel{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .sel h2{font-size:19px;letter-spacing:-.02em;font-weight:700}
+  .sel .en{font-size:12px;color:var(--ink3);letter-spacing:.02em}
+  .sel .tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bg4);
+    color:var(--ink2);border:1px solid var(--line2)}
+  .sel p{flex-basis:100%;font-size:13px;color:var(--ink2);margin-top:2px}
+
+  /* 参数 */
+  .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px;
+    background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:14px}
+  .pr{display:flex;flex-direction:column;gap:5px}
+  .pr .lb{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+  .pr .lb b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;
+    background:var(--line2);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;
+    border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 0 0 3px rgba(255,200,61,.16)}
+  .pfoot{grid-column:1/-1;display:flex;gap:10px;align-items:center;padding-top:4px;
+    border-top:1px solid var(--line);margin-top:2px}
+  .pfoot .note{font-size:11.5px;color:var(--ink3)}
+
+  /* 底图条 */
+  .bgrow{display:flex;align-items:center;gap:9px;margin-top:14px;flex-wrap:wrap}
+  .bgrow .lb{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+  .bgthumb{width:74px;height:42px;border-radius:5px;background-size:cover;background-position:center;
+    border:2px solid transparent;cursor:pointer;flex:0 0 auto;background-color:var(--bg3)}
+  .bgthumb:hover{border-color:var(--ink3)}
+  .bgthumb.on{border-color:var(--accent)}
+
+  /* ── 右侧技法卡 ── */
+  .side{width:330px;flex:0 0 330px;background:var(--bg2);border-left:1px solid var(--line);
+    overflow-y:auto;padding:14px}
+  .side h4{font-size:10.5px;color:var(--ink3);letter-spacing:.08em;margin-bottom:10px;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .card{border-radius:8px;overflow:hidden;background:var(--bg3);border:1px solid var(--line2);
+    cursor:pointer;transition:border-color .12s}
+  .card:hover{border-color:var(--ink3)}
+  .card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .card canvas{display:block;width:100%;height:auto;background:#101014}
+  .card .nm{padding:6px 8px 7px}
+  .card .nm b{display:block;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .card .nm span{font-size:9.5px;color:var(--ink3);letter-spacing:.02em}
+  .empty{font-size:12.5px;color:var(--ink3);padding:20px 4px;text-align:center}
+
+  /* ── 弹层：选底图 / 参考成片 ── */
+  .modal{position:fixed;inset:0;background:rgba(6,6,9,.86);backdrop-filter:blur(6px);
+    z-index:100;display:none;align-items:center;justify-content:center;padding:26px}
+  .modal.on{display:flex}
+  .box{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;
+    width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+  .box header{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid var(--line)}
+  .box header b{font-size:14px}
+  .box header .x{margin-left:auto;font-size:18px;color:var(--ink3);padding:0 6px}
+  .box header .x:hover{color:var(--ink)}
+  .box .body{padding:16px 18px;overflow-y:auto}
+  .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+  .pick .it{border-radius:7px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--bg3)}
+  .pick .it:hover{border-color:var(--ink3)}
+  .pick .it.on{border-color:var(--accent)}
+  .pick .it img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#111}
+  .pick .it .t{font-size:10px;color:var(--ink3);padding:4px 6px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  #vd{display:block;width:100%;border-radius:8px;background:#000}
+  .vmeta{display:flex;gap:14px;align-items:center;margin-top:12px;font-size:12px;color:var(--ink3);flex-wrap:wrap}
+
+  @media (max-width:1180px){ .side{width:270px;flex-basis:270px} }
+  @media (max-width:980px){
+    .rail{display:none} .side{display:none} .wrap{height:calc(100vh - 62px)}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="ttl">技法库<small>静态风格图 + 一套技法 = 会动的画面</small></div>
+  <div class="find">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" placeholder="搜技法名、英文名、说明…" autocomplete="off">
+  </div>
+  <button class="btn" id="bgBtn">换底图</button>
+  <button class="btn gold" id="filmBtn">看参考成片</button>
+  <span class="cnt" id="cnt"></span>
+</div>
+
+<div class="wrap">
+  <!-- 左：分类 -->
+  <div class="rail" id="rail"><h4>技法分类</h4></div>
+
+  <!-- 中：舞台 -->
+  <div class="mid">
+    <div class="stagebox"><canvas id="cv" width="1280" height="720"></canvas></div>
+
+    <div class="bar2">
+      <button class="play" id="playBtn" title="播放 / 暂停"></button>
+      <div class="tt">循环 <b id="cyc">3.0s</b></div>
+      <div class="tt">速度 <b id="spd">1.0×</b></div>
+      <input type="range" id="speed" min="0.2" max="2.5" step="0.1" value="1" style="width:120px">
+      <div class="grow"></div>
+      <button class="btn" id="resetBtn">参数复位</button>
+    </div>
+
+    <div class="sel">
+      <h2 id="nm">—</h2>
+      <span class="en" id="en"></span>
+      <span class="tag" id="tag"></span>
+      <p id="ds"></p>
+    </div>
+
+    <div class="params" id="params"></div>
+
+    <div class="bgrow" id="bgrow"><span class="lb">底图</span></div>
+  </div>
+
+  <!-- 右：技法卡 -->
+  <div class="side">
+    <h4 id="sideTitle">全部技法</h4>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<!-- 选底图 -->
+<div class="modal" id="mBg">
+  <div class="box">
+    <header>
+      <b>从风格库挑一张当底图</b>
+      <input id="q2" placeholder="搜风格名…" style="padding:6px 11px;border:1px solid var(--line2);border-radius:6px;background:var(--bg3);color:var(--ink);outline:none;font-size:12.5px;width:200px">
+      <button class="x" data-close>×</button>
+    </header>
+    <div class="body"><div class="pick" id="pick"></div></div>
+  </div>
+</div>
+
+<!-- 参考成片 -->
+<div class="modal" id="mFilm">
+  <div class="box" style="max-width:900px">
+    <header><b id="filmTtl">参考成片</b><button class="x" data-close>×</button></header>
+    <div class="body">
+      <video id="vd" controls loop playsinline></video>
+      <div class="vmeta" id="vmeta"></div>
+    </div>
+  </div>
+</div>
+
+<script src="bgdata.js"></script>
+<script src="techs.js"></script>
+<script src="gl.js"></script>
+<script src="../动效库/style-tints.js"></script>
+<script>
+(function(){
+'use strict';
+
+const TECHS = window.TECHS || [];
+const CATS  = window.TECH_CATS || [];
+const TINTS = window.STYLE_TINTS || {};
+
+/* 精选底图：16:9 附近、无字幕带、画面本身够炫 */
+const BGS = [
+  {id:'hdr-imaging',     crop:{x:0,   y:0.07, w:1,    h:0.93}},
+  {id:'datamoshing',     crop:null},
+  {id:'vhs-tape-artifacts', crop:{x:0, y:0.16, w:1,   h:0.62}},
+  {id:'halation',        crop:{x:0,   y:0.10, w:1,    h:0.80}},
+  {id:'pixel-sorting',   crop:{x:0,   y:0.06, w:1,    h:0.88}},
+  {id:'zoom-blur',       crop:{x:0.06,y:0.06, w:0.88, h:0.88}},
+  {id:'anamorphic-lens-flare', crop:null},
+  {id:'thermal-false-color-look', crop:{x:0, y:0.12, w:1, h:0.76}},
+  {id:'petzval-swirl-bokeh', crop:{x:0, y:0.05, w:1, h:0.90}},
+  {id:'ben-day-dots',    crop:null},
+  {id:'crowd-simulation',crop:null},
+  {id:'generative-outpainting', crop:null}
+];
+
+const IMG_ROOT = '../风格库/images/';
+const CYCLE = 3.0;             // 一个循环 3 秒
+
+/* ── 元素 ── */
+const $ = s => document.querySelector(s);
+const cv = $('#cv');
+const rail = $('#rail'), grid = $('#grid'), paramsEl = $('#params'), bgrow = $('#bgrow');
+const nmEl = $('#nm'), enEl = $('#en'), tagEl = $('#tag'), dsEl = $('#ds');
+const cntEl = $('#cnt'), sideTitle = $('#sideTitle');
+const playBtn = $('#playBtn'), speedEl = $('#speed'), spdTxt = $('#spd');
+
+let R = null;                  // 渲染器
+let cur = null;                // 当前技法
+let curParams = [];            // 当前参数值
+let curCat = 'all';
+let keyword = '';
+let bgIdx = 0;
+let playing = true;
+let speed = 1;
+let t0 = performance.now();
+let elapsed = 0;               // 已经播放的秒数（暂停时冻结）
+
+/* ── 启动 ── */
+try {
+  R = window.TechGL.make(cv, window.TECH_PRE);
+} catch (e) {
+  document.body.innerHTML = '<div style="padding:40px;color:#f88;font-size:14px">'
+    + '这台机器的浏览器没能开 WebGL，技法库跑不起来。<br><br>' + String(e.message||e) + '</div>';
+  return;
+}
+
+/* 底图优先用内嵌 data URI：双击 file:// 打开时读磁盘图片会被 Chrome 判定跨域，
+   WebGL 上传纹理会抛 SecurityError（画面全黑、卡片全白）。内嵌就绕过去了。 */
+function srcOf(slug){
+  if (window.BGDATA && window.BGDATA[slug]) return window.BGDATA[slug];
+  if (window.BGALL  && window.BGALL[slug])  return window.BGALL[slug];
+  return IMG_ROOT + slug + '.webp';
+}
+function loadImg(slug){
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error('图没找到：' + slug));
+    im.src = srcOf(slug);
+  });
+}
+/* 「更多…」弹层才按需拉全量，平时不加载 */
+let bgallLoading = null;
+function loadBgAll(){
+  if (window.BGALL) return Promise.resolve();
+  if (bgallLoading) return bgallLoading;
+  bgallLoading = new Promise((res, rej) => {
+    const sc = document.createElement('script');
+    sc.src = 'bgall.js';
+    sc.onload = () => { textBgs(); res(); };
+    sc.onerror = () => rej(new Error('bgall.js 没加载上'));
+    document.head.appendChild(sc);
+  });
+  return bgallLoading;
+}
+/* 全量底图也拿字符画的缩略图会太重，弹层里用小图 */
+function textBgs(){}
+
+async function useBg(i){
+  bgIdx = i;
+  const b = BGS[i];
+  let im;
+  try { im = await loadImg(b.id); }
+  catch (e){
+    // 读不到图就留一个暗底，不要让整页跟着崩
+    $('#err') && ($('#err').textContent = '底图没读上：' + b.id);
+    return;
+  }
+  R.setImage(im, b.crop);
+  [...bgrow.querySelectorAll('.bgthumb')].forEach((el, k) => el.classList.toggle('on', k === i));
+}
+
+/* ── 分类 ── */
+function renderRail(){
+  const all = [{k:'all', name:'全部技法', n:TECHS.length}];
+  CATS.forEach(c => all.push({k:c.k, name:c.name, n:TECHS.filter(t=>t.cat===c.k).length}));
+  rail.innerHTML = '<h4>技法分类</h4>' + all.map(c =>
+    `<div class="cat${c.k===curCat?' on':''}" data-k="${c.k}">${c.name}<span class="n">${c.n}</span></div>`
+  ).join('');
+  [...rail.querySelectorAll('.cat')].forEach(el => {
+    el.onclick = () => { curCat = el.dataset.k; renderRail(); renderGrid(); };
+  });
+}
+
+/* ── 技法卡 ── */
+function filtered(){
+  const kw = keyword.trim().toLowerCase();
+  return TECHS.filter(t => {
+    if (curCat !== 'all' && t.cat !== curCat) return false;
+    if (!kw) return true;
+    return (t.name + ' ' + t.en + ' ' + t.desc + ' ' + t.id).toLowerCase().includes(kw);
+  });
+}
+
+function renderGrid(){
+  const list = filtered();
+  const catName = curCat === 'all' ? '全部技法' : (CATS.find(c=>c.k===curCat)||{}).name;
+  sideTitle.textContent = catName + ' · ' + list.length;
+  if (!list.length){ grid.innerHTML = '<div class="empty" style="grid-column:1/-1">没找到匹配的技法</div>'; return; }
+
+  grid.innerHTML = list.map(t =>
+    `<div class="card${cur&&cur.id===t.id?' on':''}" data-id="${t.id}">
+       <canvas width="264" height="148"></canvas>
+       <div class="nm"><b>${t.name}</b><span>${t.en}</span></div>
+     </div>`).join('');
+
+  [...grid.querySelectorAll('.card')].forEach(el => {
+    el.onclick = () => select(el.dataset.id);
+  });
+  snapCards(list);
+}
+
+/* 用同一个 WebGL 上下文给每张卡拍一帧，拍完画到各自的 2D 画布上 */
+let snapToken = 0;
+function snapCards(list){
+  const my = ++snapToken;
+  const W = 264, H = 148;
+  const oldW = cv.width, oldH = cv.height;
+  cv.width = W; cv.height = H;
+  let i = 0;
+  function step(){
+    if (my !== snapToken) { cv.width = oldW; cv.height = oldH; return; }
+    if (i >= list.length){ cv.width = oldW; cv.height = oldH; return; }
+    const t = list[i];
+    const ok = R.render(t.id, t.params.map(p => p.def), 0.28);
+    const cvs = grid.querySelector(`.card[data-id="${t.id}"] canvas`);
+    if (cvs){
+      const ctx = cvs.getContext('2d');
+      if (ok) ctx.drawImage(cv, 0, 0, W, H);
+      else {
+        ctx.fillStyle = '#241014'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#e07'; ctx.font = '11px sans-serif';
+        ctx.fillText('着色器出错', 10, H/2);
+      }
+    }
+    i++;
+    requestAnimationFrame(step);
+  }
+  step();
+}
+
+/* ── 选中一条技法 ── */
+function select(id){
+  const t = TECHS.find(x => x.id === id);
+  if (!t) return;
+  cur = t;
+  curParams = t.params.map(p => p.def);
+  nmEl.textContent = t.name;
+  enEl.textContent = t.en;
+  tagEl.textContent = (CATS.find(c=>c.k===t.cat)||{}).name || t.cat;
+  dsEl.textContent = t.desc;
+  elapsed = 0; t0 = performance.now();
+  buildParams();
+  [...grid.querySelectorAll('.card')].forEach(el => el.classList.toggle('on', el.dataset.id === id));
+}
+
+function buildParams(){
+  if (!cur) return;
+  let html = cur.params.map((p, i) => `
+    <div class="pr">
+      <div class="lb"><span>${p.label}</span><b data-v="${i}">${fmt(curParams[i])}</b></div>
+      <input type="range" data-i="${i}" min="${p.min}" max="${p.max}" step="${p.step}" value="${curParams[i]}">
+    </div>`).join('');
+  html += `<div class="pfoot">
+      <span class="note">拖滑块立刻生效，预览和成片用的是同一套算法</span>
+    </div>`;
+  paramsEl.innerHTML = html;
+  [...paramsEl.querySelectorAll('input[type=range]')].forEach(el => {
+    el.oninput = () => {
+      const i = +el.dataset.i;
+      curParams[i] = +el.value;
+      const b = paramsEl.querySelector(`b[data-v="${i}"]`);
+      if (b) b.textContent = fmt(curParams[i]);
+    };
+  });
+}
+const fmt = v => (Math.abs(v) >= 10 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(2) : v.toFixed(3));
+
+/* ── 播放循环 ── */
+function loop(now){
+  if (cur){
+    if (playing) elapsed += (now - t0) / 1000;
+    t0 = now;
+    const u = ((elapsed * speed) % CYCLE) / CYCLE;
+    R.render(cur.id, curParams, u);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ── 底图条 ── */
+function renderBgRow(){
+  bgrow.innerHTML = '<span class="lb">底图</span>' + BGS.map((b, i) =>
+    `<div class="bgthumb${i===bgIdx?' on':''}" data-i="${i}"
+      style="background-image:url('${srcOf(b.id)}')" title="${zhOf(b.id)}"></div>`
+  ).join('') + '<button class="btn" id="moreBg" style="margin-left:4px">更多…</button>';
+  [...bgrow.querySelectorAll('.bgthumb')].forEach(el => {
+    el.onclick = () => useBg(+el.dataset.i);
+  });
+  const m = $('#moreBg');
+  if (m) m.onclick = openPick;
+}
+const zhOf = slug => (TINTS[slug] && TINTS[slug].zh) || slug;
+
+/* ── 选底图弹层：全 502 张风格图 ── */
+let pickList = [];
+function allSlugs(){
+  return Object.keys(TINTS).sort((a,b) => zhOf(a).localeCompare(zhOf(b), 'zh'));
+}
+function openPick(){
+  $('#mBg').classList.add('on');
+  $('#q2').value = '';
+  drawPick();
+  // 全量底图是单独一个大文件，第一次打开弹层时才去拿
+  if (!window.BGALL){
+    $('#pick').innerHTML = '<div class="empty" style="grid-column:1/-1">正在读全部风格图…</div>';
+    loadBgAll().then(drawPick).catch(() => {
+      $('#pick').innerHTML = '<div class="empty" style="grid-column:1/-1">全量底图没加载上，先用精选那 12 张</div>';
+    });
+  }
+}
+function drawPick(){
+  const kw = $('#q2').value.trim().toLowerCase();
+  const src = allSlugs().filter(s => !kw || (zhOf(s) + ' ' + s).toLowerCase().includes(kw));
+  pickList = src.slice(0, 120);
+  $('#pick').innerHTML = pickList.map(s =>
+    `<div class="it${BGS[bgIdx] && BGS[bgIdx].id===s?' on':''}" data-s="${s}">
+       <img loading="lazy" src="${srcOf(s)}" alt="">
+       <div class="t">${zhOf(s)}</div>
+     </div>`).join('');
+  [...$('#pick').querySelectorAll('.it')].forEach(el => {
+    el.onclick = async () => {
+      const slug = el.dataset.s;
+      const i = BGS.findIndex(b => b.id === slug);
+      if (i >= 0){ await useBg(i); }
+      else {
+        // 临时底图：插到列表最后，不进精选条
+        BGS.push({id: slug, crop: null});
+        await useBg(BGS.length - 1);
+      }
+      $('#mBg').classList.remove('on');
+      renderBgRow();
+    };
+  });
+}
+
+/* ── 参考成片 ── */
+function openFilm(){
+  if (!cur) return;
+  $('#filmTtl').textContent = '参考成片 · ' + cur.name;
+  const v = $('#vd');
+  const url = 'films/' + cur.id + '.mp4';
+  v.src = url;
+  $('#vmeta').innerHTML = `<span>${cur.en}</span><span>1920×1080 · 30fps · 6 秒循环</span>
+    <span style="margin-left:auto;color:#5a5a68">和左边预览同一套算法渲染</span>`;
+  $('#mFilm').classList.add('on');
+  v.play().catch(()=>{});
+  v.onerror = () => {
+    $('#vmeta').innerHTML = '<span style="color:#e07">这条的成片还没渲染出来</span>';
+  };
+}
+
+/* ── 事件 ── */
+$('#q').oninput = e => { keyword = e.target.value; renderGrid(); };
+$('#q2').oninput = drawPick;
+document.querySelectorAll('[data-close]').forEach(el => {
+  el.onclick = () => el.closest('.modal').classList.remove('on');
+});
+document.querySelectorAll('.modal').forEach(m => {
+  m.onclick = e => { if (e.target === m){ m.classList.remove('on'); const v=$('#vd'); if(v){v.pause();} } };
+});
+$('#bgBtn').onclick = openPick;
+$('#filmBtn').onclick = openFilm;
+$('#resetBtn').onclick = () => { if (cur){ curParams = cur.params.map(p=>p.def); buildParams(); } };
+speedEl.oninput = () => { speed = +speedEl.value; spdTxt.textContent = speed.toFixed(1) + '×'; };
+playBtn.onclick = () => { playing = !playing; t0 = performance.now(); drawPlayIcon(); };
+function drawPlayIcon(){
+  playBtn.innerHTML = playing
+    ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+}
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === ' '){ e.preventDefault(); playBtn.click(); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault();
+    const list = filtered();
+    const i = list.findIndex(t => cur && t.id === cur.id);
+    const n = (i + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length;
+    if (list[n]) select(list[n].id);
+  }
+  if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));
+});
+
+/* ── 起飞 ── */
+(async function boot(){
+  renderRail();
+  drawPlayIcon();
+  cntEl.textContent = TECHS.length + ' 种技法';
+  await useBg(0);
+  renderBgRow();
+  renderGrid();
+  select((filtered()[0] || TECHS[0]).id);
+  requestAnimationFrame(loop);
+  document.title = '技法库 · ' + TECHS.length + ' 种让静态图动起来的技法';
+})();
+
+})();
+</script>
+</body>
+</html>

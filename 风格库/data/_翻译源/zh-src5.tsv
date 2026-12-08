@@ -1,0 +1,103 @@
+neural-style-transfer|||神经风格迁移|||原图的形状还在|||靠人工神经网络|||把内容和风格在数学上融合
+gan-portraits|||GAN 生成肖像|||背景融化、耳环不对称|||两个神经网络互相对抗|||并不真正理解三维结构
+digital-de-aging|||数字减龄|||看起来明显年轻|||改动高分辨率素材|||替换皮肤纹理
+raycasting|||射线投射|||笔直的墙|||竖着一条条绘制|||算到垂直距离
+affine-texture-warping|||仿射纹理扭曲|||纹理在晃|||顶点会抖|||没做透视校正
+distance-fog|||距离雾|||远处景物失去对比|||雾色统一|||按摄影机深度加
+fractal-flames|||分形火焰|||发光的丝线|||半透明的带|||用对数亮度映射
+reaction-diffusion-patterns|||反应扩散图案|||圆润的斑点|||蜿蜒的条纹|||靠局部互相反应
+l-system-plants|||L 系统植物|||反复分叉的枝形|||靠并行重写规则|||再按海龟规则画出来
+autostereogram|||自动立体图|||密集重复的花纹|||藏着三维形状|||靠水平间距变化
+chromadepth-3d|||色深 3D|||红色看着靠前|||靠光学色散|||模拟双眼视差
+matrix-digital-rain|||黑客帝国数字雨|||下落的绿色字符|||竖着一列列|||尾部渐淡
+text-to-image-generation|||文生图|||手指之类的明显错|||从随机噪声出发|||靠海量数据训练
+wordart|||艺术字|||沿曲线排列|||彩虹渐变|||模拟立体挤出
+neural-radiance-fields|||神经辐射场（NeRF）|||照片级的三维场景|||复杂光照、反射和半透明材质|||算出每个点的颜色和密度
+led-volume|||LED 环幕拍摄|||亮甲上有真实反射|||实时三维环境|||跟着摄影机跟踪数据
+grunge-typography|||颓废风字体|||边缘破损|||间距不匀|||图层互相叠加
+shaky-cam|||手持晃动感|||不规则的颠簸|||地平线在漂|||外加动态模糊
+kirsch-compass-edges|||Kirsch 八方向边缘|||有方向感的轮廓线|||用八个方向的滤波核|||只取最强的那一个响应
+hough-circle-transform|||霍夫圆变换|||画出完美的圆|||靠边缘像素投票|||票数够了就成圆
+fast-corners|||FAST 角点|||小标记点|||沿一圈像素比|||看是否连续成弧
+hog-gradients|||HOG 方向梯度直方图|||把画面切成小格|||看每格里对比最强|||记录主导的边方向
+gabor-filter-bank|||Gabor 滤波器组|||拆成不同层次|||用一组数学遮罩|||各自对应特定空间频率
+focus-stacking|||焦点合成|||细节极其锐利|||对不同对焦距离各拍一张|||把景深叠起来
+frutiger-aero|||Frutiger Aero 风格|||水润的气泡|||半透的玻璃面板|||模拟反光
+skeuomorphic-interface|||拟物化界面|||按钮是鼓起来的|||模仿真实材质|||用现实做视觉隐喻
+mean-shift-segmentation|||均值漂移分割|||归成一块块均匀区域|||把密集的像素聚起来|||按颜色和位置相近
+connected-components|||连通域标记|||每块区域各上一种颜色|||把相邻像素连起来|||成为连续的片区
+skeletonization|||骨架化|||只剩拓扑骨架|||抽出中心路径|||把边缘像素一层层剥掉
+flood-fill|||漫水填充|||整块变成同一种颜色|||从一个种子像素出发|||向相邻像素扩散
+saliency-map|||显著图|||视觉上最突出的部分|||模拟人的注意力|||把跳出来的区域标亮
+instagram-filters|||Instagram 滤镜|||黑位发灰|||整体偏暖|||靠色调曲线
+beauty-filter|||美颜滤镜|||皮肤更平滑|||眼睛更大|||靠几何变形
+computational-night-mode|||计算夜景模式|||暗处变亮|||连拍多张短曝光|||再压掉随机噪点
+light-field-refocus|||光场重对焦|||想哪里清晰就哪里清晰|||靠微透镜阵列|||记录光的来向
+deep-fried-meme|||油炸梗图|||饱和度极其夸张|||压缩块明显|||高光刺眼
+freelensing|||自由镜头（脱镜拍摄）|||局部清晰|||边缘漏光|||把镜头掰离卡口
+flat-design|||扁平化设计|||纯色块|||图标被简化|||均匀填色
+white-balance-shift|||白平衡偏移|||整体偏暖发黄|||调整各颜色通道|||改的是色温
+channel-mixer|||通道混合器|||熟悉的颜色变了个样|||每个通道重新计算|||配出全新的色彩
+color-inversion|||反相|||就像照片负片|||每个值取相反|||取到最大可能值
+color-blindness-simulation|||色盲模拟|||模拟色觉缺陷|||改光感受器响应|||按具体视锥细胞来
+levels-stretch|||色阶拉伸|||对比度增强|||到纯黑|||把色调范围拉满
+neumorphism|||新拟态|||柔和的凸起|||亮暗两道阴影|||加内阴影
+neural-relighting|||神经重打光|||影子被改了方向|||高光被挪了位置|||靠学到的规律
+liquid-glass-interface|||液态玻璃界面|||圆润的半透控件|||边缘有亮线|||模拟折射
+atkinson-dither|||Atkinson 抖动|||明暗过渡很平滑|||只有纯黑和纯白|||只传一部分量化误差
+blue-noise-dither|||蓝噪声抖动|||散得均匀|||高频分布|||低频噪声很少
+crosshatching|||交叉排线|||几组平行的线交叠|||按像素亮度决定线数|||一层层交叉
+mezzotint|||铜版美柔汀|||细密不规则的颗粒|||连续的色调|||随机排布的点
+delaunay-triangle-mosaic|||德劳内三角马赛克|||连成一片的三角网|||先撒采样点|||再做德劳内三角剖分
+rolling-shutter-wobble|||果冻效应（卷帘快门）|||像软胶一样歪斜|||一行一行地读|||逐行扫描造成
+screen-tearing|||画面撕裂|||横向断成两半|||像素行错位|||帧缓冲没换完就显示
+chroma-subsampling|||色度抽样|||亮度细节还在|||彩色边缘发糊|||色度信息被压缩
+bit-plane-slicing|||位平面切分|||看起来像随机噪点|||其实是二进制位|||承载主要结构
+tv-static-snow|||电视雪花噪点|||满屏快速闪烁|||随机灰度噪声|||电视信号丢了
+frangi-ridge-filter|||Frangi 脊状滤波|||分支状结构|||得到脊线响应图|||细长隆起的部分
+structure-tensor-orientation|||结构张量方向|||局部朝向|||靠图像梯度|||构成结构张量
+mser-regions|||MSER 区域|||被标出来的斑块|||连通的区域|||在不同亮度阈值下稳定
+blob-detection|||斑点检测|||紧凑的亮块或暗块|||在多个模糊层级上找|||定位斑点中心
+template-matching-heatmap|||模板匹配热力图|||匹配强度|||逐点比较像素值|||得到相似度分数
+gaussian-pyramid|||高斯金字塔|||图像一层层变小|||细节一层层消失|||靠反复高斯模糊
+perspective-warp|||透视变换|||换了个完全不同的视角|||靠数学矩阵|||修正光学畸变
+droste-recursion|||德罗斯特递归|||画里套着自己|||靠共形映射|||首尾相接无限循环
+frosted-glass|||毛玻璃|||模糊又发散|||加随机噪声|||把光线打散
+pincushion-distortion|||枕形畸变|||画面中心像被夹住|||直线向内弯|||越靠边被拉得越狠
+box-blur|||方框模糊|||画面变柔|||对周围取平均|||按方形网格
+kuwahara-filter|||桑原滤波|||一块块平涂的颜色|||四个区域分别算|||取方差最小的那块颜色
+anisotropic-diffusion|||各向异性扩散|||平坦区域像画出来的|||重要边缘和轮廓保留|||只在对比弱的边界平滑
+seam-carving|||接缝裁剪|||可以变窄或变宽|||找一条不重要的连续路径|||整幅图的尺寸跟着变
+wiener-deblurring|||维纳去模糊|||画面变清晰|||用已知模糊做反向运算|||顺带把数字噪声也放大
+active-contour-snake|||主动轮廓（蛇形）|||平滑的轮廓|||贴合物体边界|||靠内部张力牵引
+chan-vese-level-set|||Chan–Vese 水平集|||二值遮罩|||分成两块区域|||按边界长度收敛
+quickshift-superpixels|||QuickShift 超像素|||不规则的区块|||按颜色边界|||同时看像素颜色和位置
+convex-hull-mask|||凸包遮罩|||棱角分明的实心遮罩|||取凸包|||把所有选中的像素包起来
+random-walker-segmentation|||随机游走分割|||分成带标记的区域|||靠种子点标签|||用随机游走扩散
+reinhard-color-transfer|||Reinhard 色彩迁移|||拿到参考图的调色板|||做平移和缩放|||按均值与标准差
+hsv-channel-split|||HSV 通道分离|||各通道单独看|||色相、饱和度、明度|||是从 RGB 换算来的
+lab-opponent-channels|||Lab 对向通道|||各通道分开显示|||表示颜色差异|||对应两组对向通道
+decorrelation-stretch|||去相关拉伸|||颜色鲜艳又不寻常|||把相关的分量解耦|||把细微色差拉开
+spiral-halftone|||螺旋网点|||螺旋状网点|||一条不断盘绕的黑线|||靠局部亮度决定疏密
+truchet-tiles|||Truchet 拼贴|||连成弯曲的路径|||靠旋转后的复制|||每格画四分之一圆弧
+cross-stitch-pattern|||十字绣图案|||X 形的针脚|||落在规则网格上|||沿对角线排列
+watercolor-wash|||水彩晕染|||柔和的色块|||边缘颜色偏深|||颜料铺得不均匀
+hexagonal-pixels|||六边形像素|||密铺的六边形|||平涂的颜色|||每格一种颜色
+brick-mosaic|||砖块马赛克|||彩色长方形砖|||上下错缝排列|||砖缝留白
+woodcut-print|||木刻版画|||粗黑的大形|||留白是被刻掉的|||轮廓硬朗
+circle-packing-mosaic|||圆填充马赛克|||互不重叠的圆|||大小不一|||颜色取自采样点
+bayer-cfa-mosaic|||拜耳滤色阵列马赛克|||细密的网格|||重复的棋盘纹|||按 2×2 排布
+hot-pixel-noise|||热噪像素|||亮的小点|||白色或彩色的斑点|||出现在各颜色通道
+lcd-subpixel-view|||LCD 子像素视角|||竖条的彩色|||RGB 子像素|||按通道亮度
+aliasing-jaggies|||锯齿走样|||边缘呈台阶状|||对角线发块|||因为像素网格太粗
+thin-plate-spline-warp|||薄板样条变形|||平滑地弯|||靠控制点|||按弯曲能量最小化
+mobius-transformation|||莫比乌斯变换|||扫出大弧线|||局部被放大|||局部被压缩
+crystal-ball-refraction|||水晶球折射|||一块圆形区域|||就像隔着玻璃球|||做球面折射
+dark-channel-dehaze|||暗通道去雾|||对比更强|||颜色更沉|||用暗通道先验
+multi-scale-retinex|||多尺度 Retinex|||阴影里的细节出来了|||不受光照不均影响|||增强局部细节
+total-variation-denoising|||全变分降噪|||区域更平滑|||强边缘保留|||按全变分最小化
+rolling-ball-background|||滚动球背景|||小的亮细节被保留|||用一个虚拟球|||滚过算出背景
+morphological-gradient|||形态学梯度|||亮色的边缘带|||标出物体边界|||取局部亮度差
+forward-diffusion-noising|||前向扩散加噪|||变成随机颗粒|||加高斯噪声|||按噪声时间表逐步加
+patch-tokenization-grid|||图块分词网格|||规则网格|||切成方形小块|||每个块变成一个词元
+seamless-tiling|||无缝平铺|||可以重复贴|||边缘对得上|||靠环绕平移
