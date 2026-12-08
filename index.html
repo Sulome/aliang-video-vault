@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿亮视频宝库</title>
+<style>
+  :root{
+    --bg:#faf9f7; --bg2:#ffffff; --ink:#151515; --ink2:#5c5c5c; --ink3:#8e8e8e;
+    --line:#e3e0da; --accent:#151515;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+    font-size:14px; -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column;
+  }
+
+  .bar{
+    flex:0 0 auto; display:flex; align-items:center; gap:22px;
+    padding:0 22px; height:56px; background:var(--bg2);
+    border-bottom:1px solid var(--line); z-index:10;
+  }
+  .brand{font-size:15px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+  .brand span{font-weight:400; font-size:11.5px; color:var(--ink3); margin-left:7px; letter-spacing:.02em}
+
+  .tabs{display:flex; gap:4px; margin-left:6px}
+  .tab{
+    padding:8px 16px; border-radius:8px; font-size:13.5px; color:var(--ink2);
+    cursor:pointer; border:1px solid transparent; transition:all .14s;
+    display:flex; align-items:center; gap:7px; white-space:nowrap; background:none; font:inherit;
+  }
+  .tab:hover{background:#f2f0ec; color:var(--ink)}
+  .tab.on{background:var(--ink); color:#fff; font-weight:600}
+  .tab .n{font-size:11px; opacity:.6; font-variant-numeric:tabular-nums}
+
+  .acts{margin-left:auto; display:flex; align-items:center; gap:12px}
+  .hint{font-size:11.5px; color:var(--ink3)}
+  .hint b{color:var(--ink2); font-weight:600}
+  .full{
+    padding:6px 12px; border:1px solid var(--line); border-radius:7px;
+    font-size:12px; color:var(--ink2); background:var(--bg2); cursor:pointer;
+    transition:all .12s; white-space:nowrap; font-family:inherit;
+  }
+  .full:hover{border-color:var(--ink3); color:var(--ink)}
+
+  .stage{flex:1; position:relative; background:var(--bg)}
+  iframe{
+    position:absolute; inset:0; width:100%; height:100%; border:0;
+    opacity:0; transition:opacity .18s; background:var(--bg);
+  }
+  iframe.on{opacity:1}
+  iframe.hide{pointer-events:none}
+
+  .load{
+    font-size:11.5px; color:var(--ink3); display:none;
+  }
+  .load.on{display:inline}
+
+  @media (max-width:760px){
+    .bar{gap:12px; padding:0 12px; height:52px}
+    .brand span{display:none}
+    .tab{padding:7px 11px; font-size:13px}
+    .hint{display:none}
+    .acts{gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="brand">阿亮视频宝库<span>504 种风格 · 240 个动效 · 25 种技法 · 任意搭配</span></div>
+  <div class="tabs">
+    <button class="tab on" data-k="style">风格库<span class="n">504</span></button>
+    <button class="tab" data-k="motion">动效库<span class="n">240</span></button>
+    <button class="tab" data-k="white">白膜动效<span class="n">240 × 504</span></button>
+    <button class="tab" data-k="tech">技法库<span class="n">25</span></button>
+  </div>
+  <div class="acts">
+    <span class="load" id="loadTip">读素材中…</span>
+    <span class="hint"><b>1</b>–<b>4</b> 切库</span>
+    <button class="full" id="fullBtn">单独打开</button>
+  </div>
+</div>
+
+<div class="stage">
+  <iframe id="frStyle" class="hide" src="风格库/index.html" title="风格库"></iframe>
+  <iframe id="frMotion" class="hide" title="动效库"></iframe>
+  <iframe id="frWhite" class="hide" title="白膜动效"></iframe>
+  <iframe id="frTech" class="hide" title="技法库"></iframe>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'aliang_vault_tab';
+  var STYLE = '风格库/index.html';
+  var MOTION = '动效库/index.html';
+  var WHITE  = '动效库/white.html';
+  var TECH   = '技法库/index.html';
+
+  var frS = document.getElementById('frStyle');
+  var frM = document.getElementById('frMotion');
+  var frW = document.getElementById('frWhite');
+  var frT = document.getElementById('frTech');
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  var loadTip = document.getElementById('loadTip');
+  var fullBtn = document.getElementById('fullBtn');
+  var cur = null;
+  var motionLoaded = false, whiteLoaded = false, techLoaded = false;
+
+  function show(k, remember){
+    if (cur === k) return;
+    cur = k;
+    tabs.forEach(function(t){ t.classList.toggle('on', t.dataset.k === k); });
+
+    var FR = { style: frS, motion: frM, white: frW, tech: frT };
+    Object.keys(FR).forEach(function(kk){
+      FR[kk].classList.toggle('hide', kk !== k);
+      FR[kk].classList.toggle('on', kk === k);
+    });
+    if (k === 'motion' && !motionLoaded){
+      motionLoaded = true;
+      loadTip.classList.add('on');
+      frM.src = MOTION;
+      frM.addEventListener('load', function(){ loadTip.classList.remove('on'); }, { once: true });
+      setTimeout(function(){ loadTip.classList.remove('on'); }, 2500);
+    }
+    if (k === 'white' && !whiteLoaded){
+      whiteLoaded = true;
+      loadTip.classList.add('on');
+      frW.src = WHITE;
+      frW.addEventListener('load', function(){ loadTip.classList.remove('on'); }, { once: true });
+      setTimeout(function(){ loadTip.classList.remove('on'); }, 3000);
+    }
+    if (k === 'tech' && !techLoaded){
+      techLoaded = true;
+      loadTip.classList.add('on');
+      frT.src = TECH;
+      frT.addEventListener('load', function(){ loadTip.classList.remove('on'); }, { once: true });
+      setTimeout(function(){ loadTip.classList.remove('on'); }, 3000);
+    }
+
+    if (remember) {
+      try { localStorage.setItem(KEY, k); } catch(e){}
+    }
+    // 同步地址栏 hash，方便收藏某一库
+    try {
+      var HASH = { style:'#style', motion:'#motion', white:'#white', tech:'#tech' };
+      var h = HASH[k] || '#style';
+      if (history.replaceState) history.replaceState(null, '', h);
+    } catch(e){}
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.dataset.k, true); });
+  });
+
+  fullBtn.addEventListener('click', function(){
+    if (cur === 'motion') window.open(MOTION, '_blank');
+    else if (cur === 'white') window.open(WHITE, '_blank');
+    else if (cur === 'tech') window.open(TECH, '_blank');
+    else window.open(STYLE, '_blank');
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === '1') show('style', true);
+    if (e.key === '2') show('motion', true);
+    if (e.key === '3') show('white', true);
+    if (e.key === '4') show('tech', true);
+  });
+
+
+  // 初始：地址栏 hash 优先，其次上次用的
+  var start = 'style';
+  if (location.hash === '#motion') start = 'motion';
+  else if (location.hash === '#white') start = 'white';
+  else if (location.hash === '#tech') start = 'tech';
+  else if (location.hash !== '#style'){
+    try { start = localStorage.getItem(KEY) || 'style'; } catch(e){}
+  }
+  if (start === 'motion') { frS.classList.remove('on'); }
+  show(start, false);
+})();
+</script>
+</body>
+</html>
