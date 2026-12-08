@@ -59,12 +59,33 @@
   }
   .load.on{display:inline}
 
-  @media (max-width:760px){
-    .bar{gap:12px; padding:0 12px; height:52px}
-    .brand span{display:none}
-    .tab{padding:7px 11px; font-size:13px}
+  /* 中等宽度（平板 / 手机横屏）：顶栏先瘦身，避免溢出 */
+  @media (max-width:1100px){
+    .bar{gap:10px; padding:0 12px}
+    .brand{display:none}
+    .tabs{flex:1 1 auto; min-width:0; margin-left:0; gap:5px; padding:2px 0;
+      overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex:0 0 auto}
     .hint{display:none}
-    .acts{gap:8px}
+    .load{display:none}
+    .acts{gap:6px; margin-left:0; flex:0 0 auto}
+  }
+
+  @media (max-width:760px){
+    .bar{gap:8px; padding:0 10px; height:52px}
+    .brand{display:none}
+    .tabs{
+      flex:1 1 auto; min-width:0; margin-left:0; gap:5px; padding:2px 0;
+      overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{padding:7px 10px; font-size:12.5px; flex:0 0 auto}
+    .hint{display:none}
+    .load{display:none}
+    .acts{gap:6px; margin-left:0; flex:0 0 auto}
+    .full{padding:6px 9px; font-size:11.5px}
   }
 </style>
 </head>
@@ -115,6 +136,11 @@
     if (cur === k) return;
     cur = k;
     tabs.forEach(function(t){ t.classList.toggle('on', t.dataset.k === k); });
+    // 窄屏顶栏可横向滚动：把当前 tab 滚进可见区
+    var onTab = document.querySelector('.tab.on');
+    if (onTab && onTab.scrollIntoView) {
+      try { onTab.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' }); } catch(e){}
+    }
 
     var FR = { style: frS, motion: frM, white: frW, tech: frT };
     Object.keys(FR).forEach(function(kk){
